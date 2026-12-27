@@ -338,6 +338,8 @@ select{width:100%;font-size:1rem;font-weight:600;padding:14px;border-radius:14px
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips:empty{display:none}
 .chips .chip button{border:0;background:transparent;color:inherit;font-size:1.15rem;line-height:1;cursor:pointer;padding:0 0 0 2px}
+.stepper:has(input:disabled){opacity:.45}
+.stepper button:disabled{cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -352,7 +354,6 @@ select{width:100%;font-size:1rem;font-weight:600;padding:14px;border-radius:14px
 
 <main class="wrap">
   <section class="panel" id="pi">
-    <div class="card" id="savedBox" hidden></div>
     <div class="card intro">
       <h2>Tentang HAJJFIT</h2>
       <p>HAJJFIT ialah alat semakan kesihatan untuk bakal jemaah haji. Saringan ringkas untuk membantu persiapan kesihatan anda sebelum ke Tanah Suci.</p>
@@ -412,12 +413,13 @@ select{width:100%;font-size:1rem;font-weight:600;padding:14px;border-radius:14px
       <p class="sub">Pilih semua yang pernah disahkan oleh doktor.</p>
       <label class="toggle" style="margin:0 0 12px;font-weight:600"><input type="checkbox" id="noCond"> Saya tiada penyakit kronik</label>
       <div class="tiles cmn" id="condList"></div>
-      <p class="lbl" id="othLbl" style="text-transform:none;margin:18px 0 8px;font-size:.95rem">Penyakit lain (tekan untuk pilih)</p>
+      <p class="lbl" id="othLbl" style="text-transform:none;margin:18px 0 8px;font-size:.95rem">Ada penyakit lain? Tekan untuk pilih</p>
       <div class="cbx" id="condBox">
         <div class="cwrap">
-          <input type="search" id="condSearch" class="csearch" placeholder="Pilih penyakit lain" autocomplete="off" role="combobox" aria-label="Cari dan pilih penyakit lain" aria-controls="condMenu" aria-expanded="false">
+          <input type="search" id="condSearch" class="csearch" placeholder="Tekan untuk pilih" autocomplete="off" role="combobox" aria-label="Cari dan pilih penyakit lain" aria-controls="condMenu" aria-expanded="false">
           <div class="cmenu" id="condMenu" role="listbox" hidden></div>
         </div>
+        <p class="sub" id="othEx" style="margin:8px 0 0;font-size:.82rem"></p>
         <div class="chips" id="condChips" aria-live="polite"></div>
       </div>
       <div class="field" id="ckdBox" hidden style="margin-top:14px"><p class="lbl" style="text-transform:none">Tahap penyakit buah pinggang</p>
@@ -427,18 +429,20 @@ select{width:100%;font-size:1rem;font-weight:600;padding:14px;border-radius:14px
       <h2>Bacaan tekanan darah terkini</h2>
       <p class="sub">Tulis bacaan terkini di klinik atau di rumah, dalam tempoh 3 bulan lepas. Jika ada beberapa bacaan, guna purata 2 bacaan terakhir.</p>
       <div style="display:grid;grid-template-columns:1fr;gap:12px"><div><p class="lbl" style="text-transform:none">Atas (sistolik)</p><div class="stepper"><button type="button" data-step="sbp" data-d="-1" aria-label="Kurang Atas (sistolik)">−</button><input type="number" id="sbp" min="70" max="250" inputmode="numeric" aria-label="Atas (sistolik)"><span class="unit">mmHg</span><button type="button" data-step="sbp" data-d="1" aria-label="Tambah Atas (sistolik)">+</button></div></div><div><p class="lbl" style="text-transform:none">Bawah (diastolik)</p><div class="stepper"><button type="button" data-step="dbp" data-d="-1" aria-label="Kurang Bawah (diastolik)">−</button><input type="number" id="dbp" min="40" max="150" inputmode="numeric" aria-label="Bawah (diastolik)"><span class="unit">mmHg</span><button type="button" data-step="dbp" data-d="1" aria-label="Tambah Bawah (diastolik)">+</button></div></div></div>
-      <label class="toggle"><input type="checkbox" id="bpUnk"> Saya tidak tahu bacaan saya / tiada bacaan</label>
+      <label class="toggle"><input type="checkbox" id="bpUnk"> Saya tidak tahu bacaan tekanan darah saya</label>
     </div>
     <div class="card">
       <h2>Ujian darah</h2>
-      <p class="sub">Isi jika anda tahu. Gunakan keputusan ujian dalam tempoh 3 bulan lepas.</p>
-      <div class="field"><p class="lbl" style="text-transform:none">Hemoglobin (Hb), jika tahu</p>
-        <div class="stepper"><button type="button" data-step="hb" data-d="-0.1" aria-label="Kurang Hb">−</button><input type="number" id="hb" min="5" max="20" step="0.1" inputmode="decimal" aria-label="Hemoglobin"><span class="unit">g/dL</span><button type="button" data-step="hb" data-d="0.1" aria-label="Tambah Hb">+</button></div></div>
-      <div class="field" id="dmBox" hidden><p class="lbl" style="text-transform:none">HbA1c (ujian gula 3 bulan), keputusan dalam tempoh 3 bulan lepas</p>
+      <p class="sub">Isi jika anda tahu. Sebaik-baiknya keputusan ujian dalam tempoh 3 bulan lepas.</p>
+      <div class="field"><p class="lbl" style="text-transform:none">Hemoglobin (Hb)</p>
+        <div class="stepper"><button type="button" data-step="hb" data-d="-0.1" aria-label="Kurang Hb">−</button><input type="number" id="hb" min="5" max="20" step="0.1" inputmode="decimal" aria-label="Hemoglobin"><span class="unit">g/dL</span><button type="button" data-step="hb" data-d="0.1" aria-label="Tambah Hb">+</button></div>
+        <label class="toggle"><input type="checkbox" id="hbUnk"> Saya tidak tahu bacaan Hb saya</label></div>
+      <div class="field" id="dmBox" hidden><p class="lbl" style="text-transform:none">HbA1c</p>
         <div class="stepper"><button type="button" data-step="a1c" data-d="-0.1" aria-label="Kurang HbA1c">−</button><input type="number" id="a1c" min="4" max="20" step="0.1" inputmode="decimal" aria-label="HbA1c"><span class="unit">%</span><button type="button" data-step="a1c" data-d="0.1" aria-label="Tambah HbA1c">+</button></div>
         <label class="toggle"><input type="checkbox" id="a1cUnk"> Saya tidak tahu bacaan HbA1c saya</label></div>
-      <div class="field"><p class="lbl" style="text-transform:none">Gula jari (glucometer), jika ada</p>
-        <div class="stepper"><button type="button" data-step="rbs" data-d="-0.1" aria-label="Kurang bacaan gula">−</button><input type="number" id="rbs" min="1" max="35" step="0.1" inputmode="decimal" aria-label="Bacaan gula rawak"><span class="unit">mmol/L</span><button type="button" data-step="rbs" data-d="0.1" aria-label="Tambah bacaan gula">+</button></div></div>
+      <div class="field"><p class="lbl" style="text-transform:none">Gula jari (glucometer)</p>
+        <div class="stepper"><button type="button" data-step="rbs" data-d="-0.1" aria-label="Kurang bacaan gula">−</button><input type="number" id="rbs" min="1" max="35" step="0.1" inputmode="decimal" aria-label="Bacaan gula rawak"><span class="unit">mmol/L</span><button type="button" data-step="rbs" data-d="0.1" aria-label="Tambah bacaan gula">+</button></div>
+        <label class="toggle"><input type="checkbox" id="rbsUnk"> Saya tidak tahu bacaan gula jari saya</label></div>
       <p class="err" id="err1" hidden role="alert"></p>
     </div>
   </section>
@@ -632,14 +636,13 @@ function buildUI(){
   CONDS.forEach(c=>$("c_"+c.k).addEventListener("change",e=>{S.conds[c.k]=e.target.checked; if(e.target.checked){S.noCond=false;$("noCond").checked=false;} sync();}));
   FLAGS.forEach(f=>$("f_"+f.k).addEventListener("change",e=>{S.flags[f.k]=e.target.checked; sync();}));
   MRS.forEach(m=>$("m_"+m.v).addEventListener("change",()=>{S.mrs=m.v; sync();}));
-  $("a1cUnk").addEventListener("change",e=>{S.a1cUnk=e.target.checked; sync();});
-  $("bpUnk").addEventListener("change",e=>{S.bpUnk=e.target.checked; sync();});
-  ["age","ht","wt","hb","rbs","sbp","dbp","a1c"].forEach(k=>$(k).addEventListener("input",e=>{S[k]=e.target.value===""?null:+e.target.value; if(k==="sbp"||k==="dbp"){S.bpUnk=false;$("bpUnk").checked=false;} if(k==="a1c"){S.a1cUnk=false;$("a1cUnk").checked=false;} sync();}));
+  Object.keys(UNK).forEach(k=>$(k+"Unk").addEventListener("change",e=>{S[k+"Unk"]=e.target.checked; if(e.target.checked){ UNK[k].forEach(f=>{S[f]=null; $(f).value="";}); } sync();}));
+  ["age","ht","wt","hb","rbs","sbp","dbp","a1c"].forEach(k=>$(k).addEventListener("input",e=>{S[k]=e.target.value===""?null:+e.target.value; if(k==="sbp"||k==="dbp"){S.bpUnk=false;$("bpUnk").checked=false;} if(k==="a1c"){S.a1cUnk=false;$("a1cUnk").checked=false;} if(k==="hb"||k==="rbs"){S[k+"Unk"]=false;$(k+"Unk").checked=false;} sync();}));
   document.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{
     const k=b.dataset.step, d=+b.dataset.d, el=$(k);
     let v = (S[k]==null ? DEF[k] : S[k]) + (S[k]==null ? 0 : d);
     v = Math.min(+el.max, Math.max(+el.min, Math.round(v*10)/10));
-    S[k]=v; el.value=v; if(k==="sbp"||k==="dbp"){S.bpUnk=false;$("bpUnk").checked=false;} if(k==="a1c"){S.a1cUnk=false;$("a1cUnk").checked=false;} sync();
+    S[k]=v; el.value=v; if(k==="sbp"||k==="dbp"){S.bpUnk=false;$("bpUnk").checked=false;} if(k==="a1c"){S.a1cUnk=false;$("a1cUnk").checked=false;} if(k==="hb"||k==="rbs"){S[k+"Unk"]=false;$(k+"Unk").checked=false;} sync();
   }));
   $("sex").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{S.sex=b.dataset.v; sync();}));
   $("nextBtn").addEventListener("click",()=>{ if(step>=0 && step<=2 && !validate(step)) return; go(step===3 ? 0 : step+1); });
@@ -673,7 +676,7 @@ function validate(st){
 }
 function load(o){
   Object.assign(S, JSON.parse(JSON.stringify(o)));
-  ["age","ht","wt","hb","rbs","sbp","dbp","a1c"].forEach(k=>$(k).value = S[k]??""); $("bpUnk").checked=!!S.bpUnk; $("a1cUnk").checked=!!S.a1cUnk;
+  ["age","ht","wt","hb","rbs","sbp","dbp","a1c"].forEach(k=>$(k).value = S[k]??""); $("bpUnk").checked=!!S.bpUnk; $("a1cUnk").checked=!!S.a1cUnk; $("hbUnk").checked=!!S.hbUnk; $("rbsUnk").checked=!!S.rbsUnk;
   OKU.forEach(o=>$("o_"+o.k).checked=!!S.oku[o.k]);
   $("ckdSev").value = S.ckdSev||"mild"; $("dep").value = S.dep||"";
   CONDS.forEach(c=>$("c_"+c.k).checked=!!S.conds[c.k]); $("noCond").checked=!!S.noCond;
@@ -708,6 +711,7 @@ const FLAGTXT = {
 const COMMON = ["dm","hpt","lipid","heart","stroke","asthma"];
 const CKW = {dm:"diabetes gula kencing manis",hpt:"hipertensi tekanan darah",lipid:"kolesterol dislipidemia lemak",heart:"jantung",stroke:"strok angin ahmar",ckd:"ginjal kidney",asthma:"lelah asma",lung:"copd paru",cancer:"barah",anaemia:"anemia darah talasemia",liver:"hati hepatitis sirosis",arth:"sendi artritis lutut osteoartritis",gout:"gout asid urik",thyroid:"gondok tiroid",auto:"lupus sle autoimun",neuro:"sawan epilepsi parkinson nyanyuk demensia saraf",psych:"depresi kemurungan mental skizofrenia bipolar"};
 function condUI(){
+  $("othEx").textContent = "Contoh: buah pinggang, kanser, tiroid, gout, sawan, penyakit mental dan lain-lain.";
   const q = ($("condSearch").value||"").trim().toLowerCase();
   const on = k => !!(S.conds && S.conds[k]);
   $("condChips").innerHTML = CONDS.filter(c=>on(c.k)&&!COMMON.includes(c.k)).map(c=>`<span class="chip"><span aria-hidden="true">${c.i}</span> ${c.t}<button type="button" data-rm="${c.k}" aria-label="Buang ${c.t}">×</button></span>`).join("");
@@ -1081,7 +1085,10 @@ const GAUGE = `<svg class="gauge" viewBox="0 -14 300 194" role="img" aria-label=
   <line class="needle" id="needle" x1="150" y1="150" x2="150" y2="48"/><circle class="hub" cx="150" cy="150" r="8"/>
   <text x="30" y="176" text-anchor="middle" style="fill:var(--ok)">Rendah</text><text x="150" y="2" text-anchor="middle" style="fill:var(--mid)">Sederhana</text><text x="270" y="176" text-anchor="middle" style="fill:var(--hi)">Tinggi</text></svg>`;
 
+const UNK = {hb:["hb"], a1c:["a1c"], rbs:["rbs"], bp:["sbp","dbp"]};
+function applyUnk(){ Object.keys(UNK).forEach(k=>{ const on=!!S[k+"Unk"]; UNK[k].forEach(f=>{ $(f).disabled=on; document.querySelectorAll('[data-step="'+f+'"]').forEach(b=>b.disabled=on); }); }); }
 function sync(){
+  applyUnk();
   document.querySelectorAll("#sex button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.v===S.sex));
   const bmi = bmiOf(), bc = $("bmiChip");
   bc.textContent = bmi ? `BMI ${bmi.toFixed(1)} kg/m² · ${bmiWord(bmi)}` : "BMI –";
@@ -1099,6 +1106,7 @@ function sync(){
   renderResult(rr, gg);
 }
 function renderResult(rr,g){
+  PDFCTX = null;
   let al = "";
   if(g.bad.length) al += `<div class="alert bad"><span class="ai">${svg("alert")}</span><div><h3>Tidak memenuhi syarat kesihatan untuk menunaikan haji</h3><p>Berdasarkan maklumat anda, keadaan berikut tidak dibenarkan untuk menunaikan haji:</p><ul>${g.bad.map(x=>`<li>${x}</li>`).join("")}</ul>${g.temp?`<p style="margin-top:10px">Keadaan sementara seperti hamil, rawatan kanser, tibi, baru keluar wad atau HbA1c tinggi boleh dinilai semula selepas rawatan atau selepas tempoh tertentu.</p>`:""}<p style="margin-top:10px"><b>Sila jumpa doktor anda.</b> Keputusan rasmi dibuat semasa saringan kesihatan. Anggaran risiko tidak dipaparkan untuk keadaan ini.</p></div></div>`;
   if(g.warn.length) al += `<div class="alert warn"><span class="ai">${svg("info")}</span><div><h3>Perlu penilaian lanjut oleh doktor</h3><ul>${g.warn.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`;
@@ -1111,23 +1119,23 @@ function renderResult(rr,g){
     {w:"RISIKO SEDERHANA",m:"Risiko anda hampir sama seperti kebanyakan jemaah haji.",a:"Kawal penyakit anda dan ikut nasihat di bawah."},
     {w:"RISIKO TINGGI",m:"Kebanyakan jemaah seperti anda selamat. Tetapi peluang anda untuk sakit teruk lebih tinggi, jadi anda perlu lebih bersedia.",a:"Jumpa doktor sekurang-kurangnya 3 bulan sebelum berangkat."}][t];
   if(t===2 && S.dep==="lt3") MSG.a = "Masa berangkat sudah dekat. Jumpa doktor secepat mungkin, sebelum berangkat.";
-  const freq = hi<1 ? `Kurang daripada <b>1 daripada 100</b> jemaah seperti anda perlu dimasukkan ke wad atau hospital semasa haji.` : `Kira-kira <b>${Math.round(hi)} daripada 100</b> jemaah seperti anda perlu dimasukkan ke wad atau hospital semasa haji.`;
+  PDFCTX = {t, hi, MSG:{w:MSG.w,m:MSG.m,a:MSG.a}, unk:rr[0]!==rr[1], bad:g.bad.slice(), warn:g.warn.slice()};
+  const unkA1c = rr[0]!==rr[1];
+  const freq = unkA1c ? `Angka risiko tidak dipaparkan kerana bacaan HbA1c anda belum diketahui.` : hi<1 ? `Kurang daripada <b>1 daripada 100</b> jemaah seperti anda perlu dimasukkan ke wad atau hospital semasa haji.` : `Kira-kira <b>${Math.round(hi)} daripada 100</b> jemaah seperti anda perlu dimasukkan ke wad atau hospital semasa haji.`;
   rc.innerHTML = `<p class="lbl" style="margin-bottom:4px">Risiko kejadian kesihatan serius semasa haji</p>${GAUGE}
     <div class="tierword" style="color:var(--${T.k})">${MSG.w}</div>
     <p class="tmean">${freq}</p>
-    <div class="todo ${T.k}"><b>Apa perlu buat:</b> ${MSG.a}</div>
+    <div class="todo ${T.k}"><b>${MSG.a}</b></div>
     ${rr[0]!==rr[1] ? `<p class="tmean" style="font-size:.85rem;margin-top:10px">Buat ujian HbA1c untuk mendapat keputusan yang lebih tepat.</p>` : ""}
-    ${cmpSaved(hi)}`;
+    `;
   requestAnimationFrame(()=>{ const n=$("needle"); if(n) n.style.transform=`rotate(${angleOf(hi)}deg)`; });
   const PRI={"🚨":0,"⚠️":0,"📉":1,"🫀":2,"🫁":2,"🛡️":2,"🍚":2,"🥩":2,"🩺":3,"🫘":3,"🎗️":3,"🩸":4,"🧠":4,"💭":4,"🩹":4,"🚭":4,"♿":4,"🦽":4,"💉":4,"✅":5,"⚖️":5,"👤":5,"🚶":5,"🍔":6,"🦶":6,"🦴":6,"🦋":6,"☀️":9};
   const groups = advice().map((g,k)=>({...g,k})).sort((a,b)=>((PRI[a.e]??7)-(PRI[b.e]??7)) || a.k-b.k);
   const card = s=>`<details class="advg"><summary><span class="ae" aria-hidden="true">${s.e}</span><span class="as"><b>${s.h}</b><small>${s.t.length?`<span class="tg">Sasaran:</span> `+s.t[0]:s.items[0]}</small></span></summary><div class="ab">${s.t.length?`<div class="tgt"><b>Sasaran</b><ul>${s.t.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}<ul class="adv">${s.items.map(x=>`<li>${x}</li>`).join("")}</ul>${s.src?`<p class="src">Rujukan: ${s.src}</p>`:""}</div></details>`;
   const top=groups.slice(0,3), rest=groups.slice(3);
-  TOP3 = top.map(g=>g.h);
+  TOP3 = top.map(g=>g.h); TOPG = top;
   $("advCard").innerHTML = `<h2>3 langkah utama anda</h2><p class="sub">Tekan setiap tajuk untuk maklumat lanjut.</p>${top.map(card).join("")}
-    ${rest.length?`<details class="more"><summary>Lihat semua nasihat (${rest.length} lagi)</summary>${rest.map(card).join("")}</details>`:""}
-    <button class="btn sec printbtn" type="button" id="printBtn">🖨️ Simpan / Cetak keputusan</button>`;
-  $("printBtn").addEventListener("click", ()=>window.print());
+    ${rest.length?`<details class="more"><summary>Lihat semua nasihat (${rest.length} lagi)</summary>${rest.map(card).join("")}</details>`:""}`;
   renderWhy(rr); renderPlan(rr); renderKeep(rr);
   $("resTabs").hidden = !!g.bad.length; showTab(TAB);
   const conds = CONDS.filter(k=>S.conds[k.k]).map(k=>k.k==="ckd"&&S.ckdSev==="severe" ? k.t+" (teruk)" : k.t).join(", ") || "Tiada";
@@ -1212,31 +1220,84 @@ function renderPlan(rr){
 }
 /* ---- share and keep on this phone ---- */
 const SITE = "https://zaimsam.github.io/hajjfit/";
-let TOP3 = [];
-const KEY = "hajjfit_saved_v2";
-function getSaved(){ try{ const v=localStorage.getItem(KEY); return v?JSON.parse(v):null; }catch(e){ return null; } }
+let TOP3 = []; var TOPG = [], PDFCTX = null;
 const dmy = iso => new Date(iso).toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"});
-function cmpSaved(hi){
-  const sv=getSaved(); if(!sv || sv.justNow) return "";
-  const d = hi - sv.risk, dir = Math.abs(d)<0.05 ? "sama seperti" : d<0 ? "lebih rendah daripada" : "lebih tinggi daripada";
-  return `<p class="tmean" style="font-size:.9rem;margin-top:10px">Semakan lepas (${dmy(sv.date)}): <b>${fmt(sv.risk)}%</b>. Sekarang: <b>${fmt(hi)}%</b>, ${dir} semakan lepas.</p>`;
+/* ---- PDF tanpa pustaka luar ---- */
+const HW = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const HWB = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+function pdfText(s){ return String(s==null?"":s).replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&nbsp;/g," ").replace(/\u00A0/g," ").replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014]/g,"-").replace(/\u2192/g,"->").replace(/\u00D7/g,"x").replace(/[^\n\x20-\x7E\u00A1-\u00FF]/g,"").replace(/[ \t]+/g," ").trim(); }
+function pdfW(t,sz,b){ let n=0; for(const c of t){ const k=c.charCodeAt(0); n += (k>=32&&k<=126) ? (b?HWB:HW)[k-32] : 556; } return n*sz/1000*1.02; }
+function pdfWrap(t,sz,b,maxW){ const out=[]; let cur=""; t.split(" ").forEach(w=>{ const nx = cur ? cur+" "+w : w; if(pdfW(nx,sz,b)<=maxW || !cur) cur=nx; else { out.push(cur); cur=w; } }); if(cur) out.push(cur); return out; }
+function makePdf(){
+  const C = PDFCTX; if(!C) return null;
+  const PW=595, PH=842, M=50, MW=PW-2*M, pages=[]; let ops="", y=PH-M;
+  const esc = t => t.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+  const newPage = () => { if(ops) pages.push(ops); ops=""; y=PH-M; };
+  function para(txt,sz,b,o){ o=o||{}; const ind=o.indent||0, bw=o.bullet?10:0, lead=sz*1.42; const lines=[];
+    pdfText(txt).split("\n").forEach(p=>{ if(p) pdfWrap(p,sz,b,MW-ind-bw).forEach(l=>lines.push(l)); });
+    lines.forEach((l,i)=>{ if(y-lead<M+20) newPage(); y-=lead;
+      ops += `q ${o.color||"0 g"} BT /${b?"F2":"F1"} ${sz} Tf ${M+ind+bw} ${y.toFixed(1)} Td (${esc(l)}) Tj ET Q\n`;
+      if(o.bullet && i===0) ops += `q BT /F1 ${sz} Tf ${M+ind} ${y.toFixed(1)} Td (-) Tj ET Q\n`; });
+    y -= (o.after==null?4:o.after); }
+  const rule = () => { y-=4; ops += `0.75 G 0.6 w ${M} ${y.toFixed(1)} m ${PW-M} ${y.toFixed(1)} l S\n`; y-=10; };
+  const d = new Date().toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"});
+  para("HAJJFIT - Semakan Kesihatan Haji",18,true,{after:2});
+  para("Tarikh: "+d,10,false,{after:2}); rule();
+  if(C.bad.length){
+    para("Tidak memenuhi syarat kesihatan untuk menunaikan haji",13,true,{color:"0.75 0.15 0.15 rg",after:4});
+    C.bad.forEach(x=>para(x,10.5,false,{bullet:true,indent:4,after:2}));
+    para("Sila jumpa doktor anda. Keputusan rasmi dibuat semasa saringan kesihatan. Anggaran risiko tidak dipaparkan untuk keadaan ini.",10.5,false,{after:8});
+  } else {
+    const col=["0.1 0.5 0.3 rg","0.8 0.5 0.05 rg","0.75 0.15 0.15 rg"][C.t];
+    para("Tahap risiko",10,false,{after:0});
+    para(C.MSG.w,17,true,{color:col,after:4});
+    const f = C.unk ? "Angka risiko tidak dipaparkan kerana bacaan HbA1c anda belum diketahui." : (C.hi<1 ? "Kurang daripada 1 daripada 100 jemaah seperti anda perlu dimasukkan ke wad atau hospital semasa haji." : "Kira-kira "+Math.round(C.hi)+" daripada 100 jemaah seperti anda perlu dimasukkan ke wad atau hospital semasa haji.");
+    para(C.MSG.m,10.5,false,{after:3}); para(f,10.5,false,{after:5});
+    para(C.MSG.a,11.5,true,{after:8});
+  }
+  if(C.warn.length){ para("Perlu penilaian lanjut oleh doktor",11,true,{after:2}); C.warn.forEach(x=>para(x,10.5,false,{bullet:true,indent:4,after:2})); y-=6; }
+  rule();
+  para("Ringkasan jawapan",12,true,{after:3});
+  const sum = ($("printSum").innerHTML||"").replace(/<\/(h2|p)>/gi,"\n").replace(/<br\s*\/?>/gi,"\n");
+  pdfText(sum).split("\n").map(x=>x.trim()).filter(Boolean).slice(2).forEach(l=>para(l,10,false,{after:2}));
+  if(!C.bad.length && TOPG.length){
+    y-=4; rule(); para("3 langkah utama",12,true,{after:4});
+    TOPG.forEach((g,i)=>{ para((i+1)+". "+g.h,11,true,{after:2});
+      (g.t||[]).forEach(x=>para("Sasaran: "+x,10,false,{indent:12,after:1}));
+      (g.items||[]).slice(0,1).forEach(x=>para(x,10,false,{bullet:true,indent:12,after:1}));
+      y-=5; });
+  }
+  y-=4; rule();
+  para("Untuk pendidikan kesihatan sahaja. Bukan pengganti saringan kesihatan wajib atau penentu kelayakan haji. Keputusan rasmi dibuat oleh doktor semasa saringan.",9,false,{after:2});
+  para("Semak di: "+SITE+"  |  Jabatan Perubatan Masyarakat, USM",9,false,{after:0});
+  pages.push(ops);
+  let out="%PDF-1.4\n"; const offs=[]; const add=s=>{ offs.push(out.length); out+=s; };
+  add("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+  add(`2 0 obj\n<< /Type /Pages /Kids [${pages.map((_,i)=>(6+2*i)+" 0 R").join(" ")}] /Count ${pages.length} >>\nendobj\n`);
+  add("3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n");
+  add("4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n");
+  pages.forEach((c,i)=>{ add(`${5+2*i} 0 obj\n<< /Length ${c.length} >>\nstream\n${c}endstream\nendobj\n`);
+    add(`${6+2*i} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${5+2*i} 0 R >>\nendobj\n`); });
+  const n=offs.length+1, xr=out.length;
+  out += `xref\n0 ${n}\n0000000000 65535 f \n` + offs.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("") + `trailer\n<< /Size ${n} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+  const u=new Uint8Array(out.length); for(let i=0;i<out.length;i++) u[i]=out.charCodeAt(i)&255; return u;
 }
 function renderKeep(rr){
-  const box=$("keepCard"), sv=getSaved();
+  const box=$("keepCard");
   const txt = "Saya baru semak kesihatan untuk persediaan haji dengan HAJJFIT, alat percuma daripada USM. Semak kesihatan anda atau ahli keluarga di sini: " + SITE;
   box.innerHTML = `<h2>Kongsi dan simpan</h2>
     <button class="btn pri" type="button" id="shareResBtn" style="width:100%;margin-bottom:10px">📱 Kongsi keputusan dengan keluarga</button>
     
     <button class="btn sec" type="button" id="shareBtn" style="width:100%;padding:10px 14px;font-size:.92rem;margin-bottom:10px">🔗 Kongsi pautan HAJJFIT sahaja</button>
     
-    <button class="btn sec" type="button" id="saveBtn" style="width:100%;padding:10px 14px;font-size:.92rem;margin-bottom:6px">💾 Simpan jawapan di telefon ini</button>
-    <p class="src" id="saveMsg" style="margin:6px 0 14px">${sv?`Semakan tersimpan: ${dmy(sv.date)}, risiko ${fmt(sv.risk)}%. <a href="#" id="delSaved">Padam</a>`:""}</p>
+    <button class="btn pri" type="button" id="pdfBtn" style="width:100%;margin-bottom:6px">📄 Simpan PDF</button>
+    <p class="src" id="pdfMsg" style="margin:6px 0 14px">Simpan keputusan sebagai fail PDF, atau kongsi terus.</p>
     <p class="disc" style="margin:0"><b>Untuk pendidikan kesihatan sahaja.</b> Bukan pengganti saringan kesihatan wajib atau penentu kelayakan haji.</p>`;
   $("shareResBtn").addEventListener("click", async ()=>{
     const hi = rr[1], T = TIERS[tierOf(hi)];
     const steps = TOP3;
     const msg = `Keputusan semakan kesihatan haji HAJJFIT, ${dmy(new Date().toISOString())}:\n` +
-      `Tahap risiko: ${T.name} (anggaran ${rangeTxt(rr)})\n` +
+      `Tahap risiko: ${T.name}${rr[0]!==rr[1] ? "" : " (anggaran "+rangeTxt(rr)+")"}\n` +
       (steps.length ? `Langkah utama:\n${steps.map((x,i)=>`${i+1}. ${x}`).join("\n")}\n` : "") +
       `Ini anggaran pendidikan kesihatan, bukan keputusan saringan rasmi.\nSemak di: ${SITE}`;
     if(navigator.share){ try{ await navigator.share({title:"Keputusan HAJJFIT", text:msg}); return; }catch(e){ if(e && e.name==="AbortError") return; } }
@@ -1246,21 +1307,17 @@ function renderKeep(rr){
     if(navigator.share){ try{ await navigator.share({title:"HAJJFIT", text:txt.replace(" "+SITE,""), url:SITE}); return; }catch(e){ if(e && e.name==="AbortError") return; } }
     window.open("https://wa.me/?text="+encodeURIComponent(txt), "_blank", "noopener");
   });
-  $("saveBtn").addEventListener("click", ()=>{
-    try{ const a=JSON.parse(JSON.stringify(S)); localStorage.setItem(KEY, JSON.stringify({date:new Date().toISOString(), risk:rr[1], answers:a}));
-      $("saveMsg").innerHTML = `Disimpan pada ${dmy(new Date().toISOString())}. Buka semula HAJJFIT bila-bila masa untuk kemas kini dan banding. <a href="#" id="delSaved">Padam</a>`; bindDel(); showSaved(); }
-    catch(e){ $("saveMsg").textContent = "Maaf, telefon ini tidak membenarkan simpanan."; }
+  $("pdfBtn").addEventListener("click", async ()=>{
+    let bytes=null; try{ bytes=makePdf(); }catch(e){}
+    if(!bytes){ $("pdfMsg").textContent="Maaf, PDF tidak dapat dibuat. Cuba lagi."; return; }
+    const name="HAJJFIT-keputusan-"+new Date().toISOString().slice(0,10)+".pdf";
+    const file=new File([bytes],name,{type:"application/pdf"});
+    try{ if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:"Keputusan HAJJFIT"}); return; } }catch(e){ if(e && e.name==="AbortError") return; }
+    const a=document.createElement("a"); a.href=URL.createObjectURL(file); a.download=name; document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },4000);
+    $("pdfMsg").textContent="PDF dimuat turun. Cari dalam folder Muat Turun.";
   });
-  bindDel(); emojify(box);
-}
-function bindDel(){ const a=$("delSaved"); if(a) a.addEventListener("click", ev=>{ ev.preventDefault(); try{ localStorage.removeItem(KEY); }catch(e){} $("saveMsg").textContent="Jawapan tersimpan telah dipadam."; showSaved(); }); }
-function showSaved(){
-  const sv=getSaved(), box=$("savedBox");
-  if(!sv){ box.hidden=true; box.innerHTML=""; return; }
-  box.hidden=false;
-  box.innerHTML = `<h2>Semakan tersimpan</h2><p class="sub" style="margin:0 0 10px">${dmy(sv.date)} · risiko ${fmt(sv.risk)}%</p>
-    <button class="btn pri" type="button" id="resumeBtn" style="width:100%">Kemas kini semakan lepas</button>`;
-  $("resumeBtn").addEventListener("click", ()=>{ usingExample=false; load(Object.assign(JSON.parse(JSON.stringify(BLANK)), sv.answers)); setNote(); go(0); });
+  emojify(box);
 }
 window.addEventListener("beforeprint",()=>{ document.querySelectorAll("#p3 details").forEach(d=>{ d.dataset.wasOpen=d.open?"1":""; d.open=true; }); });
 window.addEventListener("afterprint",()=>{ document.querySelectorAll("#p3 details").forEach(d=>{ d.open=!!d.dataset.wasOpen; }); });
@@ -1275,7 +1332,7 @@ function emojify(root){
     f.append(t.slice(last)); n.replaceWith(f); });
 }
 document.querySelectorAll("#resTabs button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.t)));
-buildUI(); load(BLANK); setNote(); showSaved(); go(-1);
+buildUI(); load(BLANK); setNote(); try{ localStorage.removeItem("hajjfit_saved_v2"); }catch(e){} go(-1);
 try{ if(localStorage.getItem("hajjfit-big")==="1"){ document.documentElement.classList.add("big"); $("aBtn").setAttribute("aria-pressed","true"); } }catch(e){}
 emojify(document.body);
 new MutationObserver(ms=>{ ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1) emojify(n); else if(n.nodeType===3 && n.parentNode) emojify(n.parentNode); })); }).observe(document.body,{childList:true,subtree:true});
