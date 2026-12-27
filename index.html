@@ -347,6 +347,19 @@ select{width:100%;font-size:1rem;font-weight:600;padding:14px;border-radius:14px
 .chips .chip button{border:0;background:transparent;color:inherit;font-size:1.15rem;line-height:1;cursor:pointer;padding:0 0 0 2px}
 .stepper:has(input:disabled){opacity:.45}
 .stepper button:disabled{cursor:not-allowed}
+
+/* how-to video: opens only when tapped, nothing is downloaded before that */
+.vidbtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:10px 14px;min-height:56px;border:1.5px solid #1257c9;border-radius:14px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.vidbtn b{display:block;font-size:1rem}.vidbtn small{display:block;color:var(--muted);font-size:.82rem}
+.vidbtn .pl{flex:none;width:38px;height:38px;border-radius:50%;background:#1257c9;display:grid;place-items:center}
+.vidbtn .pl::before{content:"";border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff;margin-left:3px}
+.vidbtn:focus-visible,.viddlg button:focus-visible{outline:3px solid #f5b83d;outline-offset:2px}
+.viddlg{border:0;padding:0;background:transparent;margin:auto;max-width:none;max-height:none}
+.viddlg::backdrop{background:rgba(5,14,30,.86)}
+.viddlg video{display:block;height:min(calc(100vh - 110px),calc((100vw - 32px)*16/9));height:min(calc(100dvh - 110px),calc((100vw - 32px)*16/9));aspect-ratio:9/16;border-radius:16px;background:#08466e}
+.viddlg button{display:block;margin:0 0 10px auto;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff;color:#0F2240;font:inherit;font-weight:700;cursor:pointer}
+.viddlg p{margin:10px 0 0;color:#fff;text-align:center;font-size:.9rem}
+@media print{.viddlg{display:none!important}}
 </style>
 </head>
 <body>
@@ -364,6 +377,7 @@ select{width:100%;font-size:1rem;font-weight:600;padding:14px;border-radius:14px
     <div class="card intro">
       <h2>Tentang HAJJFIT</h2>
       <p>HAJJFIT ialah alat semakan kesihatan untuk bakal jemaah haji. Saringan ringkas untuk membantu persiapan kesihatan anda sebelum ke Tanah Suci.</p>
+      <button type="button" class="vidbtn" id="vidBtn" aria-haspopup="dialog"><span class="pl" aria-hidden="true"></span><span><b>Tonton cara guna</b><small>Video 1 minit, ada suara</small></span></button>
     </div>
     <div class="card ayah">
       <p class="ar" lang="ar" dir="rtl">وَلِلَّهِ عَلَى ٱلنَّاسِ حِجُّ ٱلْبَيْتِ مَنِ ٱسْتَطَاعَ إِلَيْهِ سَبِيلًا</p>
@@ -1423,6 +1437,14 @@ $("faqClose").addEventListener("click", closeFaq);
 document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("faq").hidden) closeFaq(); });
 </script>
 
+<dialog class="viddlg" id="vidDlg" aria-label="Video cara guna HAJJFIT"><button type="button" id="vidClose">Tutup</button><video id="vid" controls playsinline preload="none"></video><p id="vidMsg" hidden>Video tidak dapat dimuatkan. Sila semak sambungan internet.</p></dialog>
+<script>(()=>{const d=document.getElementById("vidDlg"),v=document.getElementById("vid"),m=document.getElementById("vidMsg"),b=document.getElementById("vidBtn");
+if(!d.showModal){b.addEventListener("click",()=>window.open("cara-guna.mp4"));return;}
+b.addEventListener("click",()=>{m.hidden=true;if(!v.getAttribute("src")||v.error)v.src="cara-guna.mp4";d.showModal();v.currentTime=0;const p=v.play();if(p)p.catch(()=>{});});
+v.addEventListener("error",()=>{m.hidden=false;});
+document.getElementById("vidClose").addEventListener("click",()=>d.close());
+d.addEventListener("click",e=>{if(e.target===d)d.close();});
+d.addEventListener("close",()=>v.pause());})();</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 </body>
 </html>
